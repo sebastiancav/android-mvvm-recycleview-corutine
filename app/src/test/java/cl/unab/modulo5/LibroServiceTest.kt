@@ -18,39 +18,39 @@ class LibroServiceTest {
     // -----------------------------
     // 1️⃣ TEST REAL (usa Internet)
     // -----------------------------
-//    private val serviceReal: LibroService by lazy {
-//        Retrofit.Builder()
-//            .baseUrl("https://mocki.io/") // API real
-//            .addConverterFactory(GsonConverterFactory.create())
-//            .build()
-//            .create(LibroService::class.java)
-//    }
-//
-//    @Test
-//    fun obtenerLibros_devuelve_un_listado_con_el_primer_libro_no_vacio() = runBlocking {
-//        val libros: List<Libro> = serviceReal.obtenerLibros()
-//
-//        Assert.assertTrue("La lista de libros debería tener elementos", libros.isNotEmpty())
-//
-//        val primero = libros.first()
-//        Assert.assertTrue("El título no debe estar vacío", primero.titulo.isNotBlank())
-//        Assert.assertTrue("La categoría no debe estar vacía", primero.categoria.isNotBlank())
-//        Assert.assertTrue("La descripción no debe estar vacía", primero.descripcion.isNotBlank())
-//    }
-//
-//    @Test
-//    fun obtenerLibros_devuelve_un_listado_con_el_ultimo_libro_no_vacio() = runBlocking {
-//        val libros: List<Libro> = serviceReal.obtenerLibros()
-//
-//        Assert.assertTrue("La lista de libros debería tener elementos", libros.isNotEmpty())
-//
-//        val primero = libros.last()
-//        Assert.assertTrue("El título no debe estar vacío", primero.titulo.isNotBlank())
-//        Assert.assertTrue("La categoría no debe estar vacía", primero.categoria.isNotBlank())
-//        Assert.assertTrue("La descripción no debe estar vacía", primero.descripcion.isNotBlank())
-//    }
-//
-//
+    private val serviceReal: LibroService by lazy {
+        Retrofit.Builder()
+            .baseUrl("https://mocki.io/") // API real
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(LibroService::class.java)
+    }
+
+    @Test
+    fun obtenerLibros_devuelve_un_listado_con_el_primer_libro_no_vacio() = runBlocking {
+        val libros: List<Libro> = serviceReal.obtenerLibros()
+
+        Assert.assertTrue("La lista de libros debería tener elementos", libros.isNotEmpty())
+
+        val primero = libros.first()
+        Assert.assertTrue("El título no debe estar vacío", primero.titulo.isNotBlank())
+        Assert.assertTrue("La categoría no debe estar vacía", primero.categoria.isNotBlank())
+        Assert.assertTrue("La descripción no debe estar vacía", primero.descripcion.isNotBlank())
+    }
+
+    @Test
+    fun obtenerLibros_devuelve_un_listado_con_el_ultimo_libro_no_vacio() = runBlocking {
+        val libros: List<Libro> = serviceReal.obtenerLibros()
+
+        Assert.assertTrue("La lista de libros debería tener elementos", libros.isNotEmpty())
+
+        val primero = libros.last()
+        Assert.assertTrue("El título no debe estar vacío", primero.titulo.isNotBlank())
+        Assert.assertTrue("La categoría no debe estar vacía", primero.categoria.isNotBlank())
+        Assert.assertTrue("La descripción no debe estar vacía", primero.descripcion.isNotBlank())
+    }
+
+
 
 
 
@@ -119,6 +119,8 @@ class LibroServiceTest {
         mockServer.enqueue(
             MockResponse()
                 .setResponseCode(200)
+                .setHeader("Content-Type", "application/json")
+                .setHeader("Authorization", "Bearer ...")
                 .setBody(jsonSimulado)
         )
 
